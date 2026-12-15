@@ -1,59 +1,43 @@
-# MyApp
+# tmpl-javascript-pnpm-angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.10.
+KubeRocketCI template for a single-page web app built with Angular 21 (standalone components) and TypeScript, served by nginx.
 
-## Development server
+## Stack
 
-To start a local development server, run:
+| Component       | Version                                            |
+| --------------- | -------------------------------------------------- |
+| Node.js (build) | 24 LTS                                             |
+| Angular         | 21                                                 |
+| TypeScript      | 5.9                                                |
+| Builder         | `@angular/build` (esbuild)                         |
+| Package manager | pnpm 11                                            |
+| Tests           | Vitest with the Analog plugin, V8 coverage         |
+| Lint            | angular-eslint, Prettier                           |
+| Runtime image   | `nginxinc/nginx-unprivileged:1.31-alpine3.23-slim` |
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Scripts
 
 ```bash
-ng generate --help
+pnpm install --frozen-lockfile                  # install dependencies
+pnpm start               # dev server on http://localhost:4200
+pnpm run build           # production build to dist/my-app/browser/
+pnpm run type-check      # tsc for app and specs
+pnpm run lint            # ESLint
+pnpm run format:check    # Prettier
+pnpm test                # run the tests once
+pnpm run test:coverage   # tests with coverage
 ```
 
-## Building
+## Docker
 
-To build the project run:
+The Dockerfile copies the built `dist/my-app/browser/`, so build first. nginx listens on port 8080.
 
 ```bash
-ng build
+pnpm install --frozen-lockfile && pnpm run build
+docker build -t tmpl-javascript-pnpm-angular .
+docker run --rm -p 8080:8080 tmpl-javascript-pnpm-angular
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## License
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Apache License 2.0, see [LICENSE](LICENSE).

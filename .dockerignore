@@ -3,8 +3,7 @@ node_modules
 npm-debug.log*
 pnpm-debug.log*
 
-# Build output
-dist/
+# Coverage output (dist/ is NOT ignored: the Dockerfile copies the built dist/)
 coverage/
 
 # IDE
