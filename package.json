@@ -31,7 +31,7 @@
     "@analogjs/vite-plugin-angular": "^2.5.1",
     "@analogjs/vitest-angular": "^2.5.1",
     "@angular/build": "~21.2.33",
-    "@angular/cli": "^21.2.12",
+    "@angular/cli": "^22.3.1",
     "@angular/compiler-cli": "^21.2.14",
     "@eslint/js": "^9.39.5",
     "@vitest/coverage-v8": "^4.1.7",
